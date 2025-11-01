@@ -1,0 +1,6 @@
+# CSV output files
+*.csv
+
+# Test output files
+test_*.csv
+

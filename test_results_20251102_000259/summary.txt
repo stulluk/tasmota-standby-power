@@ -1,0 +1,49 @@
+Test Configuration:
+- IP: 192.168.1.241
+- Duration: 300s
+- Interval: 1s
+- Date: Sun Nov  2 00:33:37 +03 2025
+
+Results:
+load_advanced:
+  Average Power: 1.986729W
+  Cumulative Energy: 0.132449Wh
+  Total Samples: 284
+  Samples > 0.5W: 206 (72.5%)
+  Zero Readings: 78 (27.5%)
+
+load_original:
+  Average Power: 1.735776W
+  Cumulative Energy: 0.144648Wh
+  Total Samples: 285
+  Samples > 0.5W: 184 (64.6%)
+  Zero Readings: 101 (35.4%)
+
+load_percentile:
+  Average Power: 1.655114W
+  Cumulative Energy: 0.110341Wh
+  Total Samples: 285
+  Samples > 0.5W: 210 (73.7%)
+  Zero Readings: 75 (26.3%)
+
+no_load_advanced:
+  Average Power: 0.000000W
+  Cumulative Energy: 0.000000Wh
+  Total Samples: 285
+  Samples > 0.5W: 0 (0.0%)
+  Zero Readings: 285 (100.0%)
+
+no_load_original:
+  Average Power: 0.000000W
+  Cumulative Energy: 0.000000Wh
+  Total Samples: 285
+  Samples > 0.5W: 0 (0.0%)
+  Zero Readings: 285 (100.0%)
+
+no_load_percentile:
+  Average Power: 0.000000W
+  Cumulative Energy: 0.000000Wh
+  Total Samples: 284
+  Samples > 0.5W: 0 (0.0%)
+  Zero Readings: 284 (100.0%)
+

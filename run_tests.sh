@@ -112,13 +112,15 @@ for csv in "$TEST_DIR"/*.csv; do
       samples_above_05=$(awk -F, 'NR>1 && $7>0.5 {count++} END {print count+0}' "$csv" 2>/dev/null || echo "0")
       zero_readings=$(awk -F, 'NR>1 && $7==0.0 {count++} END {print count+0}' "$csv" 2>/dev/null || echo "0")
       
-      echo "$basename:" >> "$TEST_DIR/summary.txt"
-      echo "  Average Power: ${avg}W" >> "$TEST_DIR/summary.txt"
-      echo "  Cumulative Energy: ${wh}Wh" >> "$TEST_DIR/summary.txt"
-      echo "  Total Samples: $total_samples" >> "$TEST_DIR/summary.txt"
-      echo "  Samples > 0.5W: $samples_above_05 ($(awk -v s="$samples_above_05" -v t="$total_samples" 'BEGIN{printf "%.1f", (t>0? s*100/t : 0)}')%)" >> "$TEST_DIR/summary.txt"
-      echo "  Zero Readings: $zero_readings ($(awk -v z="$zero_readings" -v t="$total_samples" 'BEGIN{printf "%.1f", (t>0? z*100/t : 0)}')%)" >> "$TEST_DIR/summary.txt"
-      echo "" >> "$TEST_DIR/summary.txt"
+      {
+        echo "$basename:"
+        echo "  Average Power: ${avg}W"
+        echo "  Cumulative Energy: ${wh}Wh"
+        echo "  Total Samples: $total_samples"
+        echo "  Samples > 0.5W: $samples_above_05 ($(awk -v s="$samples_above_05" -v t="$total_samples" 'BEGIN{printf "%.1f", (t>0? s*100/t : 0)}')%)"
+        echo "  Zero Readings: $zero_readings ($(awk -v z="$zero_readings" -v t="$total_samples" 'BEGIN{printf "%.1f", (t>0? z*100/t : 0)}')%)"
+        echo ""
+      } >> "$TEST_DIR/summary.txt"
     fi
   fi
 done

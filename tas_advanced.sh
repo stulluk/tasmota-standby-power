@@ -130,7 +130,7 @@ filter_advanced() {
   local pf=$2
   
   # Add to buffer
-  power_buffer[$buffer_idx]="$power"
+  power_buffer[buffer_idx]="$power"
   buffer_idx=$(( (buffer_idx + 1) % buffer_size ))
   
   # Keep history for statistics
@@ -194,7 +194,7 @@ filter_power() {
       filtered_power="$power"
       ;;
     "median")
-      power_buffer[$buffer_idx]="$power"
+      power_buffer[buffer_idx]="$power"
       buffer_idx=$(( (buffer_idx + 1) % buffer_size ))
       if (( ${#power_buffer[@]} >= buffer_size )); then
         filtered_power=$(get_median "${power_buffer[@]}")
@@ -315,7 +315,7 @@ while :; do
   echo "$iso_time,$elapsed,$V,$I,$PF,$Pdisp,$Pfloat,$Pfiltered,$outlier_flag,$avgW,$cumWh" >> "$OUTFILE"
 
   # Live output in terminal
-  local outlier_mark=""
+  outlier_mark=""
   (( outlier_flag == 1 )) && outlier_mark="[OUTLIER]"
   printf "%-19s  t:%4ds  P:%7.3fW  Pfilt:%7.3fW  Avg:%7.3fW  %s\r" \
        "$iso_time" "$elapsed" "$Pfloat" "$Pfiltered" "$avgW" "$outlier_mark"
